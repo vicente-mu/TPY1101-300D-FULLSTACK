@@ -1,26 +1,25 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function UserForm() {
-  // Estado inicial del formulario
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
-    rol: 'Usuario' // Valor por defecto para el select
+    rol: 'Usuario'
   });
 
-  // Manejador genérico para actualizar el estado cuando el usuario escribe
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Enviando datos a Spring Boot:', formData);
-    // Aquí irá la petición POST (crear) o PUT (editar) en el futuro
+    
+    navigate('/usuarios');
   };
 
   return (
@@ -72,7 +71,7 @@ export default function UserForm() {
             <button 
               type="button" 
               className="btn-cancel" 
-              onClick={() => console.log('Cancelar y regresar')}
+              onClick={() => navigate('/usuarios')}
             >
               Cancelar
             </button>

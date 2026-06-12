@@ -1,7 +1,9 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function UserList() {
-  // Datos falsos (mock data) para visualizar el diseño en el navegador
+  const navigate = useNavigate();
+
   const usuariosFalsos = [
     { id: 1, nombre: 'Alejandro Pérez', email: 'ale@mail.com', rol: 'Administrador' },
     { id: 2, nombre: 'María Gomez', email: 'maria@mail.com', rol: 'Usuario' },
@@ -12,7 +14,6 @@ export default function UserList() {
     const confirmar = window.confirm(`¿Estás seguro de eliminar al usuario con ID: ${id}?`);
     if (confirmar) {
       console.log(`Eliminando usuario con ID: ${id}`);
-      // Aquí irá la petición DELETE al backend en el futuro
     }
   };
 
@@ -20,7 +21,7 @@ export default function UserList() {
     <div className="crud-container">
       <div className="crud-header">
         <h2>Gestión de Usuarios</h2>
-        <button className="btn-create" onClick={() => console.log('Ir a crear usuario')}>
+        <button className="btn-create" onClick={() => navigate('/usuarios/nuevo')}>
           + Nuevo Usuario
         </button>
       </div>
@@ -45,7 +46,7 @@ export default function UserList() {
               <td className="crud-td">
                 <button 
                   className="btn-edit" 
-                  onClick={() => console.log(`Editar usuario: ${user.id}`)}
+                  onClick={() => navigate(`/usuarios/editar/${user.id}`)}
                 >
                   Editar
                 </button>
