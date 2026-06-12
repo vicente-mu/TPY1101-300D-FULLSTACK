@@ -1,3 +1,7 @@
+#Backend
+.gradle/
+build/
+
 # Logs
 logs
 *.log
